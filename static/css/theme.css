@@ -1,0 +1,532 @@
+/* ==========================================================================
+   theme.css - the design system shared by both pages.
+
+   Everything visual is expressed as a custom property here, and both palettes
+   are defined from the same token names. That is what makes the light/dark
+   toggle a one-attribute flip on <html> rather than a second stylesheet:
+   nothing downstream ever hard-codes a colour.
+
+   Palette order matters. `:root` carries the DARK palette because dark is this
+   project's default look. The light
+   palette is then layered on in two places - a `prefers-color-scheme: light`
+   media query for visitors who have never touched the toggle, and a
+   `[data-theme="light"]` attribute rule that wins in both directions once they
+   have. The media query is guarded with `:not([data-theme])` so an explicit
+   choice is never overridden by the OS setting.
+   ========================================================================== */
+
+:root {
+  /* --- Surfaces --------------------------------------------------------- */
+  --bg: #070b18;
+  --bg-glow-a: rgba(99, 102, 241, 0.18);
+  --bg-glow-b: rgba(168, 85, 247, 0.14);
+  --surface: #0f1428;
+  --surface-2: #151b33;
+  --surface-3: #1b2242;
+  --border: rgba(148, 163, 184, 0.16);
+  --border-strong: rgba(148, 163, 184, 0.28);
+
+  /* --- Text ------------------------------------------------------------- */
+  --text: #e8ecf8;
+  --text-muted: #9aa5c4;
+  --text-faint: #6b769a;
+
+  /* --- Brand ------------------------------------------------------------ */
+  --accent: #818cf8;
+  --accent-strong: #6366f1;
+  --accent-soft: rgba(129, 140, 248, 0.14);
+  --violet: #c084fc;
+  --cyan: #22d3ee;
+
+  /* --- Semantic --------------------------------------------------------- */
+  --success: #34d399;
+  --success-bg: rgba(52, 211, 153, 0.12);
+  --success-border: rgba(52, 211, 153, 0.35);
+  --danger: #fb7185;
+  --danger-bg: rgba(251, 113, 133, 0.12);
+  --danger-border: rgba(251, 113, 133, 0.35);
+  --warning: #fbbf24;
+  --warning-bg: rgba(251, 191, 36, 0.12);
+  --warning-border: rgba(251, 191, 36, 0.32);
+  --info: #38bdf8;
+  --info-bg: rgba(56, 189, 248, 0.12);
+  --info-border: rgba(56, 189, 248, 0.32);
+
+  /* --- Chart series (used by charts.js) --------------------------------- */
+  --series-yes: #f472b6;
+  --series-no: #60a5fa;
+  --grid-line: rgba(148, 163, 184, 0.18);
+
+  /* --- Shape ------------------------------------------------------------ */
+  --radius-sm: 8px;
+  --radius: 14px;
+  --radius-lg: 20px;
+  --shadow: 0 18px 40px -24px rgba(2, 6, 23, 0.9);
+  --shadow-lg: 0 30px 60px -30px rgba(2, 6, 23, 0.95);
+
+  /* --- Type ------------------------------------------------------------- */
+  --font: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", "JetBrains Mono",
+    Menlo, Consolas, monospace;
+
+  color-scheme: dark;
+}
+
+/* Visitors whose OS prefers light and who have not used the toggle yet. */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    --bg: #f5f7fc;
+    --bg-glow-a: rgba(99, 102, 241, 0.1);
+    --bg-glow-b: rgba(168, 85, 247, 0.08);
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --surface-3: #eef2f9;
+    --border: rgba(15, 23, 42, 0.1);
+    --border-strong: rgba(15, 23, 42, 0.18);
+
+    --text: #0f172a;
+    --text-muted: #52607a;
+    --text-faint: #8b97ad;
+
+    --accent: #4f46e5;
+    --accent-strong: #4338ca;
+    --accent-soft: rgba(79, 70, 229, 0.09);
+    --violet: #9333ea;
+    --cyan: #0891b2;
+
+    --success: #059669;
+    --success-bg: #ecfdf5;
+    --success-border: #a7f3d0;
+    --danger: #e11d48;
+    --danger-bg: #fef2f4;
+    --danger-border: #fecdd3;
+    --warning: #b45309;
+    --warning-bg: #fffbeb;
+    --warning-border: #fde68a;
+    --info: #0369a1;
+    --info-bg: #f0f9ff;
+    --info-border: #bae6fd;
+
+    --series-yes: #db2777;
+    --series-no: #2563eb;
+    --grid-line: rgba(15, 23, 42, 0.1);
+
+    --shadow: 0 12px 30px -20px rgba(15, 23, 42, 0.35);
+    --shadow-lg: 0 24px 50px -28px rgba(15, 23, 42, 0.4);
+
+    color-scheme: light;
+  }
+}
+
+/* An explicit choice from the toggle - wins over the media query above. */
+:root[data-theme="light"] {
+  --bg: #f5f7fc;
+  --bg-glow-a: rgba(99, 102, 241, 0.1);
+  --bg-glow-b: rgba(168, 85, 247, 0.08);
+  --surface: #ffffff;
+  --surface-2: #f8fafc;
+  --surface-3: #eef2f9;
+  --border: rgba(15, 23, 42, 0.1);
+  --border-strong: rgba(15, 23, 42, 0.18);
+
+  --text: #0f172a;
+  --text-muted: #52607a;
+  --text-faint: #8b97ad;
+
+  --accent: #4f46e5;
+  --accent-strong: #4338ca;
+  --accent-soft: rgba(79, 70, 229, 0.09);
+  --violet: #9333ea;
+  --cyan: #0891b2;
+
+  --success: #059669;
+  --success-bg: #ecfdf5;
+  --success-border: #a7f3d0;
+  --danger: #e11d48;
+  --danger-bg: #fef2f4;
+  --danger-border: #fecdd3;
+  --warning: #b45309;
+  --warning-bg: #fffbeb;
+  --warning-border: #fde68a;
+  --info: #0369a1;
+  --info-bg: #f0f9ff;
+  --info-border: #bae6fd;
+
+  --series-yes: #db2777;
+  --series-no: #2563eb;
+  --grid-line: rgba(15, 23, 42, 0.1);
+
+  --shadow: 0 12px 30px -20px rgba(15, 23, 42, 0.35);
+  --shadow-lg: 0 24px 50px -28px rgba(15, 23, 42, 0.4);
+
+  color-scheme: light;
+}
+
+/* Restore the dark palette when the toggle says dark but the OS says light. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+/* ==========================================================================
+   Reset and base
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+/* The `hidden` attribute only sets `display: none` at user-agent priority, so
+   any class that sets `display` (`.banner` is flex, `.hero` is grid) silently
+   defeats it. This rule makes `hidden` authoritative, which is what both pages
+   rely on to swap between the loading, error and ready states. */
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--text);
+  background-color: var(--bg);
+  /* Two soft radial washes give the dark theme depth without an image. */
+  background-image:
+    radial-gradient(900px 620px at 12% -8%, var(--bg-glow-a), transparent 60%),
+    radial-gradient(760px 560px at 96% 4%, var(--bg-glow-b), transparent 62%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Keyboard focus must stay visible on every interactive element. */
+:where(a, button, input, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* ==========================================================================
+   Layout
+   ========================================================================== */
+.page {
+  width: min(1560px, 100% - 3rem);
+  margin-inline: auto;
+  padding-block: 2rem 4rem;
+}
+
+.page--narrow {
+  width: min(760px, 100% - 2.5rem);
+}
+
+@media (max-width: 640px) {
+  .page {
+    width: calc(100% - 1.75rem);
+  }
+}
+
+/* ==========================================================================
+   Cards
+   ========================================================================== */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  padding: 1.35rem 1.5rem;
+  min-width: 0; /* Lets grid children shrink so wide tables can scroll. */
+}
+
+.card__head {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1.1rem;
+  flex-wrap: wrap;
+}
+
+.card__title {
+  font-size: 1.02rem;
+  font-weight: 650;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.card__title .icon {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.95rem;
+}
+
+.card__subtitle {
+  font-size: 0.83rem;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.card__spacer {
+  margin-left: auto;
+}
+
+/* ==========================================================================
+   Small shared pieces
+   ========================================================================== */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.16rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-2);
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.pill--yes {
+  color: var(--success);
+  background: var(--success-bg);
+  border-color: var(--success-border);
+}
+
+.pill--no {
+  color: var(--danger);
+  background: var(--danger-bg);
+  border-color: var(--danger-border);
+}
+
+.pill--accent {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-color: var(--accent-soft);
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.1rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--border-strong);
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.btn:hover:not(:disabled) {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn--primary {
+  background: linear-gradient(135deg, var(--accent-strong), var(--violet));
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 12px 26px -14px var(--accent-strong);
+}
+
+.btn--block {
+  width: 100%;
+}
+
+/* ==========================================================================
+   Banners (loading / model missing / errors)
+   ========================================================================== */
+.banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  padding: 0.95rem 1.15rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--info-border);
+  background: var(--info-bg);
+  color: var(--info);
+  font-weight: 500;
+  margin-bottom: 1.25rem;
+}
+
+.banner--warning {
+  border-color: var(--warning-border);
+  background: var(--warning-bg);
+  color: var(--warning);
+}
+
+.banner--danger {
+  border-color: var(--danger-border);
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+.banner__icon {
+  flex: none;
+  font-size: 1.05rem;
+  line-height: 1.4;
+}
+
+.banner code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  padding: 0.1rem 0.35rem;
+  border-radius: 5px;
+  background: color-mix(in srgb, currentColor 12%, transparent);
+}
+
+/* ==========================================================================
+   Theme toggle + nav
+   ========================================================================== */
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.topbar__spacer {
+  margin-left: auto;
+}
+
+.icon-btn {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.icon-btn:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.navlink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.navlink:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  text-decoration: none;
+}
+
+/* ==========================================================================
+   Utilities
+   ========================================================================== */
+.hidden {
+  display: none !important;
+}
+
+/* Visible to screen readers only - used for live-region announcements. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Any wide child (tables, charts) scrolls inside its own box so the page
+   itself never scrolls horizontally. */
+.scroll-x {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Placeholder shimmer shown while a fetch is in flight. */
+.skeleton {
+  border-radius: 6px;
+  background: linear-gradient(
+    90deg,
+    var(--surface-2) 25%,
+    var(--surface-3) 37%,
+    var(--surface-2) 63%
+  );
+  background-size: 400% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+  color: transparent;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

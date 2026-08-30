@@ -1,0 +1,552 @@
+/* ==========================================================================
+   dashboard.css - layout for the Stage 2 model-information page.
+
+   Depends on the tokens in theme.css; no raw colour values appear here, which
+   is what lets the whole page repaint on a theme switch.
+   ========================================================================== */
+
+/* ==========================================================================
+   Hero
+   ========================================================================== */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 1.5rem;
+  align-items: center;
+  overflow: hidden;
+  position: relative;
+  margin-bottom: 1.25rem;
+  padding: 1.9rem 2rem;
+}
+
+.hero__title {
+  font-size: clamp(1.6rem, 3.1vw, 2.15rem);
+  font-weight: 750;
+  background: linear-gradient(100deg, var(--text), var(--accent) 130%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero__subtitle {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin: 0.55rem 0 0.85rem;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.hero__text {
+  margin: 0;
+  max-width: 62ch;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
+.hero__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.6rem;
+  margin: 1.3rem 0 0;
+}
+
+.hero__facts div {
+  min-width: 0;
+}
+
+.hero__facts dt {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--text-faint);
+}
+
+.hero__facts dd {
+  margin: 0.2rem 0 0;
+  font-weight: 650;
+  font-size: 0.95rem;
+}
+
+/* Decorative artwork - a glowing orb behind a wireframe grid, standing in for
+   a 3D render. Pure CSS, no image asset. */
+.hero__art {
+  position: relative;
+  height: 178px;
+}
+
+.hero__orb {
+  position: absolute;
+  inset: 12% 16%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 32% 28%,
+    var(--cyan),
+    var(--accent-strong) 45%,
+    var(--violet) 78%
+  );
+  filter: blur(2px);
+  opacity: 0.85;
+  box-shadow: 0 0 70px -6px var(--accent-strong);
+}
+
+.hero__grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--border-strong) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border-strong) 1px, transparent 1px);
+  background-size: 26px 26px;
+  /* Fade the grid out at the edges so it blends into the card. */
+  mask-image: radial-gradient(circle at 50% 50%, #000 32%, transparent 72%);
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 32%, transparent 72%);
+  transform: perspective(420px) rotateX(52deg);
+}
+
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+  .hero__art {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   Metric cards
+   ========================================================================== */
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.1rem;
+  margin-bottom: 1.25rem;
+}
+
+.metric {
+  position: relative;
+  overflow: hidden;
+  padding: 1.1rem 1.25rem 0.6rem;
+}
+
+.metric__label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--metric-color, var(--accent));
+}
+
+.metric__value {
+  margin: 0.45rem 0 0;
+  font-size: clamp(1.7rem, 3.4vw, 2.1rem);
+  font-weight: 750;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.metric__note {
+  margin: 0.15rem 0 0;
+  font-size: 0.78rem;
+  color: var(--text-faint);
+}
+
+.metric__spark {
+  height: 42px;
+  margin-top: 0.35rem;
+}
+
+/* ==========================================================================
+   Grids
+   ========================================================================== */
+.grid {
+  display: grid;
+  gap: 1.1rem;
+  margin-bottom: 1.25rem;
+  align-items: start;
+}
+
+.grid--features {
+  grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+}
+
+/* The middle column is widest because it holds the scatter chart. */
+.grid--three {
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.3fr) minmax(0, 0.95fr);
+}
+
+.stack {
+  display: grid;
+  gap: 1.1rem;
+  align-content: start;
+}
+
+@media (max-width: 1240px) {
+  .grid--three {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 860px) {
+  .grid--features {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ==========================================================================
+   Feature list
+   ========================================================================== */
+.feature-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.feature-list li {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.6rem 0.7rem;
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  border: 1px solid transparent;
+  transition: border-color 0.18s ease;
+}
+
+.feature-list li:hover {
+  border-color: var(--border-strong);
+}
+
+.feature-list .badge {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.9rem;
+}
+
+.feature-list .name {
+  font-weight: 620;
+  font-size: 0.88rem;
+  overflow-wrap: anywhere;
+}
+
+.feature-list .desc {
+  font-size: 0.77rem;
+  color: var(--text-faint);
+}
+
+/* ==========================================================================
+   Tables
+   ========================================================================== */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.83rem;
+  white-space: nowrap;
+}
+
+.data-table th {
+  text-align: left;
+  font-weight: 650;
+  font-size: 0.74rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 0.6rem 0.7rem;
+}
+
+.data-table th:first-child {
+  border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+}
+
+.data-table th:last-child {
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.data-table td {
+  padding: 0.58rem 0.7rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+.data-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.data-table tbody tr:hover td {
+  background: var(--surface-2);
+}
+
+.data-table .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Key/value table used by the Model Details card. */
+.kv-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.kv-table tr:nth-child(odd) {
+  background: var(--surface-2);
+}
+
+.kv-table th {
+  text-align: left;
+  font-weight: 550;
+  color: var(--text-muted);
+  padding: 0.55rem 0.7rem;
+  white-space: nowrap;
+}
+
+.kv-table td {
+  text-align: right;
+  font-weight: 620;
+  padding: 0.55rem 0.7rem;
+  overflow-wrap: anywhere;
+}
+
+.kv-table tr:first-child th {
+  border-radius: var(--radius-sm) 0 0 0;
+}
+
+/* Confusion matrix: highlight the diagonal, which is where correct
+   predictions land. */
+.confusion td.diag {
+  color: var(--success);
+  font-weight: 700;
+  background: var(--success-bg);
+  border-radius: var(--radius-sm);
+}
+
+.confusion td.total,
+.confusion th.total {
+  color: var(--text);
+  font-weight: 650;
+}
+
+/* ==========================================================================
+   Endpoint list
+   ========================================================================== */
+.endpoint-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.endpoint-list li {
+  display: grid;
+  grid-template-columns: 54px minmax(0, 1fr);
+  gap: 0.7rem;
+  align-items: center;
+  padding: 0.42rem 0.5rem;
+  border-radius: var(--radius-sm);
+}
+
+.endpoint-list li:hover {
+  background: var(--surface-2);
+}
+
+.method {
+  display: grid;
+  place-items: center;
+  padding: 0.18rem 0;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.method--get {
+  color: var(--success);
+  background: var(--success-bg);
+  border: 1px solid var(--success-border);
+}
+
+.method--post {
+  color: var(--danger);
+  background: var(--danger-bg);
+  border: 1px solid var(--danger-border);
+}
+
+.endpoint-list .path {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.endpoint-list .desc {
+  font-size: 0.73rem;
+  color: var(--text-faint);
+}
+
+/* ==========================================================================
+   Model file card
+   ========================================================================== */
+.file-card {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr);
+  gap: 0.85rem;
+  align-items: center;
+  padding: 0.85rem;
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  margin-bottom: 1rem;
+}
+
+.file-card__icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: var(--accent-soft);
+  font-size: 1.35rem;
+}
+
+.file-card__name {
+  margin: 0;
+  font-weight: 680;
+  font-size: 0.92rem;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.file-card__meta {
+  margin: 0.1rem 0 0;
+  font-size: 0.78rem;
+  color: var(--text-faint);
+}
+
+.file-card__label {
+  margin: 0 0 0.35rem;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-faint);
+}
+
+.checksum {
+  margin: 0 0 1rem;
+  padding: 0.55rem 0.7rem;
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.7rem;
+  /* Hashes have no spaces, so an explicit break rule is required. */
+  overflow-wrap: anywhere;
+  word-break: break-all;
+}
+
+/* ==========================================================================
+   Charts
+   ========================================================================== */
+.chart {
+  width: 100%;
+}
+
+.chart--boundary {
+  min-height: 280px;
+}
+
+.chart-note {
+  margin: 0.6rem 0 0;
+  font-size: 0.74rem;
+  color: var(--text-faint);
+}
+
+.chart-empty {
+  margin: 0;
+  padding: 2.5rem 1rem;
+  text-align: center;
+  color: var(--text-faint);
+  font-size: 0.85rem;
+}
+
+.legend {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.1rem;
+  margin: 0.75rem 0 0;
+  padding: 0.7rem 0 0;
+  border-top: 1px solid var(--border);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.legend__line {
+  width: 22px;
+  height: 0;
+  border-top: 2px solid var(--text);
+}
+
+.legend__line--no {
+  border-top: 2px dashed var(--series-no);
+}
+
+.legend__line--yes {
+  border-top: 2px dashed var(--series-yes);
+}
+
+.legend__dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.legend__dot--yes {
+  background: var(--series-yes);
+}
+
+.legend__dot--no {
+  background: var(--series-no);
+}
+
+.legend__ring {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1.5px solid var(--text);
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.footer {
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--text-faint);
+}
+
+.footer code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  color: var(--text-muted);
+}

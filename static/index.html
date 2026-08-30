@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Loan Approval Checker</title>
+    <meta
+      name="description"
+      content="Check loan eligibility with a trained SVC model."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏦</text></svg>"
+    />
+    <link rel="stylesheet" href="/static/css/theme.css" />
+    <link rel="stylesheet" href="/static/css/predict.css" />
+  </head>
+  <body>
+    <main class="page page--narrow">
+      <nav class="topbar">
+        <a class="navlink" href="/model-info">📊 Model Information</a>
+        <span class="topbar__spacer"></span>
+        <button class="icon-btn" data-theme-toggle type="button">🌙</button>
+      </nav>
+
+      <header class="checker-head">
+        <span class="checker-head__icon" aria-hidden="true">🏦</span>
+        <div>
+          <h1>Loan Approval Checker</h1>
+          <p>
+            Enter the applicant's details and the trained SVC pipeline will
+            estimate whether the loan is likely to be approved.
+          </p>
+        </div>
+      </header>
+
+      <!--
+        Status region. Starts with the "initializing" message and is replaced
+        by the "model file was not found" message when /health reports no
+        model.
+      -->
+      <div id="status-banner" class="banner" role="status" aria-live="polite">
+        <span class="banner__icon">⏳</span>
+        <span id="status-text">The system is initializing, please wait</span>
+      </div>
+
+      <section class="card form-card" id="form-card" hidden>
+        <h2 class="form-card__title">Loan Application Details</h2>
+
+        <!--
+          novalidate: the browser's own bubble messages cannot be styled and
+          would clash with the page. predict.js runs the same constraints and
+          renders errors inline instead.
+        -->
+        <form id="loan-form" novalidate>
+          <div class="field">
+            <label for="ApplicantIncome">Applicant Income (monthly)</label>
+            <input
+              type="number" id="ApplicantIncome" name="ApplicantIncome"
+              value="7700" min="0" max="1000000" step="1" required
+              inputmode="decimal" autocomplete="off"
+            />
+            <p class="field__hint">Primary applicant's gross monthly income.</p>
+          </div>
+
+          <div class="field">
+            <label for="CoapplicantIncome">Coapplicant Income (monthly)</label>
+            <input
+              type="number" id="CoapplicantIncome" name="CoapplicantIncome"
+              value="1400" min="0" max="1000000" step="1" required
+              inputmode="decimal" autocomplete="off"
+            />
+            <p class="field__hint">Enter 0 if there is no co-applicant.</p>
+          </div>
+
+          <div class="field">
+            <label for="LoanAmount">Requested Loan Amount</label>
+            <input
+              type="number" id="LoanAmount" name="LoanAmount"
+              value="150" min="1" max="100000" step="1" required
+              inputmode="decimal" autocomplete="off"
+            />
+            <p class="field__hint">
+              In thousands, matching the training data (150 = 150,000).
+            </p>
+          </div>
+
+          <div class="field">
+            <label for="Loan_Amount_Term">Loan Term (months)</label>
+            <input
+              type="number" id="Loan_Amount_Term" name="Loan_Amount_Term"
+              value="360" min="1" max="600" step="1" required
+              inputmode="numeric" autocomplete="off"
+            />
+            <p class="field__hint">360 months (30 years) is the most common term.</p>
+          </div>
+
+          <div class="field">
+            <label for="Credit_History">Credit History</label>
+            <select id="Credit_History" name="Credit_History" required>
+              <option value="1" selected>Exists (1)</option>
+              <option value="0">Does not exist (0)</option>
+            </select>
+            <p class="field__hint">
+              Whether the applicant's credit history meets guidelines.
+            </p>
+          </div>
+
+          <div class="field">
+            <label for="Married">Marital Status</label>
+            <select id="Married" name="Married" required>
+              <option value="Yes" selected>Married</option>
+              <option value="No">Not Married</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="Education">Education</label>
+            <select id="Education" name="Education" required>
+              <option value="Graduate" selected>Graduate</option>
+              <option value="Not Graduate">Not Graduate</option>
+            </select>
+          </div>
+
+          <button class="btn btn--primary btn--block" id="submit-btn" type="submit">
+            Check Loan Eligibility
+          </button>
+        </form>
+
+        <!-- Result region, populated by predict.js. -->
+        <div id="result" class="result" role="status" aria-live="polite" hidden></div>
+      </section>
+
+      <footer class="footer">
+        Predictions come from a scikit-learn
+        <code>Pipeline(StandardScaler → SVC)</code>; scaling is applied inside
+        the saved model. ·
+        <a href="/model-info">See how the model performs →</a>
+      </footer>
+    </main>
+
+    <script type="module" src="/static/js/predict.js"></script>
+  </body>
+</html>

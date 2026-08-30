@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Loan Approval Prediction Model — Model Information</title>
+    <meta
+      name="description"
+      content="Details, metrics and API surface of the SVC loan-approval model."
+    />
+    <!-- Inline SVG favicon: no extra request, and it themes with the page. -->
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏦</text></svg>"
+    />
+    <link rel="stylesheet" href="/static/css/theme.css" />
+    <link rel="stylesheet" href="/static/css/dashboard.css" />
+  </head>
+  <body>
+    <main class="page">
+      <!-- ============================ Top bar ============================ -->
+      <nav class="topbar">
+        <a class="navlink" href="/">← Loan Approval Checker</a>
+        <span class="topbar__spacer"></span>
+        <button class="icon-btn" data-theme-toggle type="button">🌙</button>
+      </nav>
+
+      <!--
+        Status region. `#status-banner` carries the "initializing" and "model
+        missing" messages; it is a live region so screen readers announce the
+        state change without the user having to go looking for it.
+      -->
+      <div id="status-banner" class="banner" role="status" aria-live="polite">
+        <span class="banner__icon">⏳</span>
+        <span id="status-text">The system is initializing, please wait</span>
+      </div>
+
+      <!-- ============================== Hero ============================= -->
+      <header class="hero card" id="hero" hidden>
+        <div class="hero__body">
+          <h1 class="hero__title">Loan Approval Prediction Model</h1>
+          <p class="hero__subtitle">
+            <span id="hero-algorithm">SVC (Support Vector Classifier)</span>
+            <span class="pill pill--accent" id="hero-version">v1.0</span>
+          </p>
+          <p class="hero__text">
+            This model predicts whether a loan application will be approved
+            based on applicant financial and demographic information. Scaling
+            is built into the saved pipeline, so raw values can be sent
+            straight to the API.
+          </p>
+          <dl class="hero__facts" id="hero-facts"></dl>
+        </div>
+        <!-- Decorative only, hence aria-hidden. -->
+        <div class="hero__art" aria-hidden="true">
+          <div class="hero__orb"></div>
+          <div class="hero__grid"></div>
+        </div>
+      </header>
+
+      <!-- ====================== Headline metrics ======================== -->
+      <section
+        class="metrics"
+        id="metrics-row"
+        aria-label="Model performance metrics"
+      ></section>
+
+      <!-- ======================== Features + samples ===================== -->
+      <div class="grid grid--features">
+        <section class="card">
+          <div class="card__head">
+            <h2 class="card__title">
+              <span class="icon">🧬</span> Selected Features
+              <span class="card__subtitle" id="feature-count"></span>
+            </h2>
+          </div>
+          <ul class="feature-list" id="feature-list"></ul>
+        </section>
+
+        <section class="card">
+          <div class="card__head">
+            <h2 class="card__title">
+              <span class="icon">🗂️</span> Dataset Samples
+            </h2>
+            <span class="card__subtitle card__spacer" id="samples-note"></span>
+          </div>
+          <div class="scroll-x">
+            <table class="data-table" id="samples-table">
+              <thead></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <!-- =================== Details + boundary + API ==================== -->
+      <div class="grid grid--three">
+        <section class="card">
+          <div class="card__head">
+            <h2 class="card__title">
+              <span class="icon">⚙️</span> Model Details
+            </h2>
+          </div>
+          <table class="kv-table" id="details-table"></table>
+        </section>
+
+        <section class="card">
+          <div class="card__head">
+            <h2 class="card__title">
+              <span class="icon">🎯</span> SVM Decision Boundary
+              <span class="card__subtitle">(2D Projection)</span>
+            </h2>
+          </div>
+          <div class="chart chart--boundary" id="boundary-chart"></div>
+          <ul class="legend" aria-label="Chart legend">
+            <li><span class="legend__line legend__line--solid"></span>Decision boundary</li>
+            <li><span class="legend__line legend__line--no"></span>Margin (−1)</li>
+            <li><span class="legend__line legend__line--yes"></span>Margin (+1)</li>
+            <li><span class="legend__ring"></span>Support vectors</li>
+            <li><span class="legend__dot legend__dot--no"></span>Class: N (No)</li>
+            <li><span class="legend__dot legend__dot--yes"></span>Class: Y (Yes)</li>
+          </ul>
+          <p class="chart-note" id="boundary-note"></p>
+        </section>
+
+        <div class="stack">
+          <section class="card">
+            <div class="card__head">
+              <h2 class="card__title">
+                <span class="icon">🛰️</span> Model API Endpoints
+              </h2>
+              <span class="pill card__spacer mono" id="base-url">—</span>
+            </div>
+            <ul class="endpoint-list" id="endpoint-list"></ul>
+          </section>
+
+          <section class="card">
+            <div class="card__head">
+              <h2 class="card__title"><span class="icon">📦</span> Model File</h2>
+            </div>
+            <div class="file-card">
+              <div class="file-card__icon" aria-hidden="true">🗃️</div>
+              <div>
+                <p class="file-card__name mono" id="file-name">—</p>
+                <p class="file-card__meta" id="file-meta">—</p>
+              </div>
+            </div>
+            <p class="file-card__label">SHA256 Checksum</p>
+            <p class="checksum mono" id="file-sha">—</p>
+            <a class="btn btn--primary btn--block" id="download-link" href="/model/download">
+              ⬇️ Download Model File
+            </a>
+          </section>
+        </div>
+      </div>
+
+      <!-- ============ Confusion matrix, report, margin histogram ========= -->
+      <div class="grid grid--three">
+        <section class="card">
+          <div class="card__head">
+            <h2 class="card__title">
+              <span class="icon">🔢</span> Confusion Matrix
+            </h2>
+          </div>
+          <div class="scroll-x">
+            <table class="data-table confusion" id="confusion-table"></table>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card__head">
+            <h2 class="card__title">
+              <span class="icon">📋</span> Classification Report
+            </h2>
+          </div>
+          <div class="scroll-x">
+            <table class="data-table" id="report-table"></table>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card__head">
+            <h2 class="card__title">
+              <span class="icon">📊</span> Margin Distribution
+            </h2>
+          </div>
+          <div class="chart" id="margin-chart"></div>
+          <p class="chart-note" id="margin-note"></p>
+        </section>
+      </div>
+
+      <footer class="footer">
+        Loan Approval Prediction · scikit-learn
+        <code>Pipeline(StandardScaler → SVC)</code> served by Flask ·
+        <a href="/">Try a prediction →</a>
+      </footer>
+    </main>
+
+    <!-- type="module" so the page can use ES imports and get deferred
+         execution for free; no bundler is involved. -->
+    <script type="module" src="/static/js/dashboard.js"></script>
+  </body>
+</html>
